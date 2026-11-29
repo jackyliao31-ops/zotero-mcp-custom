@@ -59,7 +59,9 @@ semantic = [
 ]
 pdf = [
     # >=1.24.2 for Page.cluster_drawings (vector figure detection in zotero_get_page_layout)
-    "pymupdf>=1.24.2",
+    # <2: PyMuPDF 2.x changed table detection (zotero_get_page_layout no longer
+    # returns the table caption as table_source). Lift after porting to 2.x.
+    "pymupdf>=1.24.2,<2",
     "ebooklib>=0.18",
 ]
 scite = [
